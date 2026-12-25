@@ -1,3 +1,20 @@
-<iframe script="loadurl"></iframe>
-<input type="text" placeholder="scratch.mit.edu/">
+<input type="text" id="scratch-id" placeholder="Paste Scratch link or ID (e.g. 10128407)">
 <p>Type a Scratch id and watch it load</p>
+
+<iframe id="scratch-player" width="485" height="402" frameborder="0" allowfullscreen></iframe>
+
+<script>
+  const input = document.getElementById('scratch-id');
+  const iframe = document.getElementById('scratch-player');
+
+  input.addEventListener('input', () => {
+    const match = input.value.match(/\d+/);
+    
+    if (match) {
+      const domain = 'scratch' + '.mit.edu';
+      iframe.src = `https://${domain}/projects/${match[0]}/embed`;
+    } else {
+      iframe.src = '';
+    }
+  });
+</script>
