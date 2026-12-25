@@ -2,14 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>CattyEditor - </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattyEditor - Untitled</title>
   </head>
-<body>
-  <nav>
-    <li><a href="#">🐈 CattyEditor</a></li>
-    <li><a href="editor.html">See inside</a></li>
-  </nav>
-  <input type="text" placeholder="Your project here...">  
-  <iframe src="mr-allen-create.github.io/Arealeditor/editor.stage.html" width="480" height="360"></iframe>
-</body>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#">🐈 CattyEditor</a></li>
+        <li><input type="text" id="project-title" placeholder="Untitled"></li>
+        <li><a href="editor.html">See inside</a></li>
+      </ul>
+    </nav>
+
+    <iframe src="https://mr-allen-create.github.io/Arealeditor/editor.stage.html" width="480" height="360"></iframe>
+
+    <script>
+      const titleInput = document.getElementById('project-title');
+
+      titleInput.addEventListener('input', () => {
+        const projectName = titleInput.value.trim();
+        document.title = projectName ? `CattyEditor - ${projectName}` : 'CattyEditor - Untitled';
+      });
+    </script>
+  </body>
 </html>
